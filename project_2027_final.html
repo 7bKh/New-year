@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>سنة جديدة ٢٠٢٧ — رسالة خاصة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #071318;
+      --bg-mid: #0d1f26;
+      --surface: #122831;
+      --input-bg: #132933;
+      --ivory: #f5efe4;
+      --ivory-text: #fff7e6;
+      --muted: #9eb3bc;
+      --gold: #e3be76;
+      --gold-hi: #fff0c7;
+      --border: rgba(227, 190, 118, 0.34);
+      --border-strong: rgba(227, 190, 118, 0.72);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-display: "Aref Ruqaa", Georgia, serif;
+      --font-num: "Cormorant Garamond", Georgia, serif;
+      --font-body: "Tajawal", system-ui, sans-serif;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100dvh;
+      background: radial-gradient(circle at 50% 12%, #132f39 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
+      color: var(--ivory);
+      font-family: var(--font-body);
+      direction: rtl;
+      overflow-x: hidden;
+    }
+
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: max(12px, env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) 12px max(14px, env(safe-area-inset-left, 0px));
+      background: rgba(7, 19, 24, 0.84);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(227, 190, 118, 0.16);
+    }
+
+    .brand {
+      font-family: var(--font-num);
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(18, 40, 49, 0.9);
+      color: var(--ivory-text);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 700;
+      min-height: 44px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.25s var(--ease), border-color 0.25s, background 0.25s;
+    }
+
+    .btn:hover {
+      border-color: var(--gold);
+      background: rgba(25, 56, 68, 0.96);
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 6px 14px;
+      font-size: 0.84rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ebd094, var(--gold));
+      color: #071318;
+      border-color: var(--gold-hi);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--gold-hi), #ebd094);
+    }
+
+    .btn.is-on {
+      border-color: var(--gold-hi);
+      box-shadow: 0 0 0 2px rgba(227, 190, 118, 0.25);
+    }
+
+    .btn:disabled,
+    .btn[aria-disabled="true"] {
+      opacity: 0.48;
+      cursor: not-allowed;
+      pointer-events: none;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* Scenes: Scene 0 is immediately visible via pure CSS */
+    .scene {
+      display: none;
+      opacity: 0;
+      visibility: hidden;
+      position: relative;
+      z-index: 1;
+      min-height: 100dvh;
+      padding: calc(env(safe-area-inset-top, 0px) + 78px) max(18px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 36px) max(18px, env(safe-area-inset-left, 0px));
+    }
+
+    .scene.active {
+      display: flex;
+      opacity: 1;
+      visibility: visible;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scene-inner {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .eyebrow {
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    h1, h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--ivory-text);
+      line-height: 1.45;
+    }
+
+    h1 { font-size: clamp(2rem, 7.5vw, 2.9rem); }
+    h2 { font-size: clamp(1.6rem, 6vw, 2.2rem); }
+
+    .muted { color: var(--muted); }
+
+    /* Scene 0: Medallion */
+    .seal-btn {
+      margin: 30px auto 14px;
+      width: min(210px, 56vw);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: radial-gradient(circle at 35% 30%, rgba(227, 190, 118, 0.24), rgba(10, 26, 33, 0.96) 72%);
+      color: var(--ivory-text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 0 28px rgba(227, 190, 118, 0.14);
+      transition: transform 0.35s var(--ease), box-shadow 0.35s;
+    }
+
+    .seal-btn:hover {
+      transform: scale(1.04);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6), 0 0 34px rgba(227, 190, 118, 0.28);
+    }
+
+    .seal-year {
+      font-family: var(--font-num);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--gold-hi);
+      line-height: 1;
+    }
+
+    /* Scene 1: Letter */
+    .letter-card {
+      background: linear-gradient(180deg, #f8f2e6, #efe4ce);
+      color: #13252c;
+      border-radius: 22px;
+      padding: 28px 24px;
+      text-align: right;
+      border: 1px solid rgba(227, 190, 118, 0.65);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+    }
+
+    .letter-card h2 {
+      color: #0e2831;
+      margin-bottom: 14px;
+    }
+
+    .letter-p {
+      margin: 0 0 12px;
+      line-height: 1.95;
+      font-size: 1.04rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+
+    .scene.active .letter-p.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter-sign {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(19, 37, 44, 0.16);
+      font-weight: 700;
+      color: #7c581d;
+    }
+
+    /* Scene 2: Counter */
+    .ring {
+      width: min(230px, 60vw);
+      aspect-ratio: 1 / 1;
+      margin: 22px auto 14px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: rgba(12, 31, 38, 0.72);
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 0 36px rgba(227, 190, 118, 0.14);
+    }
+
+    .days-big {
+      font-family: var(--font-num);
+      font-size: clamp(3.6rem, 15vw, 5.2rem);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--gold-hi);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hms-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .hms-box {
+      background: rgba(12, 31, 38, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 8px;
+    }
+
+    .hms-box b {
+      display: block;
+      font-family: var(--font-num);
+      font-size: 1.55rem;
+      color: var(--ivory-text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hms-box span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Scene 3: Intention Pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 20px 0 14px;
+    }
+
+    .pillar-card {
+      border: 1px solid var(--border);
+      background: rgba(12, 31, 38, 0.82);
+      color: var(--ivory-text);
+      border-radius: 16px;
+      padding: 14px 12px;
+      min-height: 82px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.25s var(--ease), border-color 0.25s, background 0.25s;
+    }
+
+    .pillar-card:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    .pillar-card.lit {
+      border-color: var(--gold-hi);
+      background: linear-gradient(180deg, rgba(227, 190, 118, 0.22), rgba(14, 37, 46, 0.95));
+      box-shadow: 0 0 24px rgba(227, 190, 118, 0.2);
+    }
+
+    .pillar-num {
+      font-family: var(--font-num);
+      font-size: 0.95rem;
+      color: var(--gold);
+    }
+
+    .pillar-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .wish-box {
+      min-height: 62px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(227, 190, 118, 0.22);
+      background: rgba(10, 25, 31, 0.65);
+      color: var(--gold-hi);
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    /* Scene 4: Sculptural 2027 Finale */
+    .finale-wrap {
+      position: relative;
+    }
+
+    .countdown-num {
+      font-family: var(--font-num);
+      font-size: clamp(4.5rem, 20vw, 7rem);
+      font-weight: 700;
+      color: var(--gold-hi);
+      line-height: 1;
+      min-height: 1.2em;
+      display: grid;
+      place-items: center;
+    }
+
+    .horizon-line {
+      width: min(360px, 84vw);
+      height: 1px;
+      margin: 12px auto 16px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      box-shadow: 0 0 18px rgba(227, 190, 118, 0.45);
+    }
+
+    .shockwave-ring {
+      position: absolute;
+      left: 50%;
+      top: 42%;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 240, 199, 0.72);
+      transform: translate(-50%, -50%) scale(0.35);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .finale-ready .shockwave-ring {
+      animation: shockwaveAnim 1.25s var(--ease) forwards;
+    }
+
+    @keyframes shockwaveAnim {
+      0% { transform: translate(-50%, -50%) scale(0.35); opacity: 0.9; }
+      100% { transform: translate(-50%, -50%) scale(3.2); opacity: 0; }
+    }
+
+    .year-2027 {
+      direction: ltr;
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      justify-content: center;
+      gap: 0.08em;
+      padding: 6px 14px;
+      font-family: var(--font-num);
+      font-size: clamp(4.4rem, 20vw, 7.2rem);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .year-digit {
+      background: linear-gradient(165deg, #fff6dc 15%, var(--gold) 52%, #8b692b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s var(--ease), transform 0.85s var(--ease);
+    }
+
+    .finale-ready .year-digit {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .finale-ready .year-digit:nth-child(2) { transition-delay: 0.1s; }
+    .finale-ready .year-digit:nth-child(3) { transition-delay: 0.2s; }
+    .finale-ready .year-digit:nth-child(4) { transition-delay: 0.3s; }
+
+    .sweep {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 35%, rgba(255, 244, 214, 0.38) 50%, transparent 65%);
+      transform: translateX(120%);
+      pointer-events: none;
+    }
+
+    .finale-ready .sweep {
+      animation: sweepAnim 1.4s var(--ease) 0.35s forwards;
+    }
+
+    @keyframes sweepAnim {
+      from { transform: translateX(120%); }
+      to { transform: translateX(-120%); }
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    /* Customization Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(4, 11, 15, 0.86);
+      backdrop-filter: blur(10px);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      color-scheme: dark;
+    }
+
+    .modal-panel {
+      width: min(100%, 480px);
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      color: var(--ivory-text);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 22px 20px;
+      text-align: right;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ivory-text);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--input-bg);
+      color: var(--ivory-text);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color-scheme: dark;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--gold-hi);
+      box-shadow: 0 0 0 2px rgba(227, 190, 118, 0.24);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: max(20px, env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      z-index: 100;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--gold-hi);
+      color: #071318;
+      font-weight: 700;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.3s var(--ease);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+      }
+      .letter-p, .year-digit {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <span class="brand" dir="ltr">2027</span>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button id="audio-btn" class="btn btn-sm" type="button" aria-pressed="false">تشغيل الصوت</button>
+      <button id="open-editor-btn" class="btn btn-sm" type="button">تخصيص</button>
+    </div>
+  </header>
+
+  <!-- Scene 0: Cover -->
+  <section id="scene-0" class="scene active" aria-label="الغلاف">
+    <div class="scene-inner">
+      <div class="eyebrow">١ يناير ٢٠٢٧</div>
+      <h1 id="s0-title">سنة جديدة، وأنت فيها</h1>
+      <p class="muted" style="margin-top:8px;">رسالة خاصة لك وحدك</p>
+
+      <button id="start-btn" class="seal-btn" type="button" aria-label="افتح الرسالة">
+        <span class="seal-year" dir="ltr">2027</span>
+        <span style="font-size:0.95rem;font-weight:700;">افتح الرسالة</span>
+      </button>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px;">
+        <button id="hero-edit-btn" class="btn btn-sm" type="button">تخصيص الرسالة</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scene 1: Personal Letter -->
+  <section id="scene-1" class="scene" aria-label="الرسالة">
+    <div class="scene-inner">
+      <article class="letter-card">
+        <h2 id="s1-to">إلى أغلى إنسان</h2>
+        <div id="s1-body"></div>
+        <div id="s1-from" class="letter-sign">من شخص يعزّك</div>
+      </article>
+      <div class="actions-row">
+        <button class="btn btn-primary" type="button" data-go="2">التالي</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scene 2: Live Counter from 2009-02-26 + Countdown to Midnight 2027 -->
+  <section id="scene-2" class="scene" aria-label="العدّاد الزمني">
+    <div class="scene-inner">
+      <div class="eyebrow">الوقت المتبقي حتى ١٢:٠٠ منتصف الليل</div>
+      <h2 id="s2-label">من يوم ميلادك (٢٠٠٩/٢/٢٦)</h2>
+
+      <div class="ring" aria-live="polite">
+        <div>
+          <div id="c-days" class="days-big">٦٥٧٠</div>
+          <div class="muted" style="font-size:0.92rem;">يوم</div>
+        </div>
+      </div>
+
+      <div class="hms-row">
+        <div class="hms-box"><b id="c-hours">٠٠</b><span>ساعة</span></div>
+        <div class="hms-box"><b id="c-mins">٠٠</b><span>دقيقة</span></div>
+        <div class="hms-box"><b id="c-secs">٠٠</b><span>ثانية</span></div>
+      </div>
+
+      <button id="pillars-next-btn" class="btn btn-primary" type="button" data-go="3" disabled aria-disabled="true">نوايا العام</button>
+      <p id="midnight-lock-note" class="muted" style="font-size:0.86rem;margin-top:10px;">يُفتح عند ١٢:٠٠ منتصف الليل</p>
+    </div>
+  </section>
+
+  <!-- Scene 3: Five Intention Pillars -->
+  <section id="scene-3" class="scene" aria-label="نوايا العام">
+    <div class="scene-inner">
+      <div class="eyebrow">خمس دعوات لك</div>
+      <h2>نوايا العام الجديد</h2>
+      <p id="s3-hint" class="muted" style="margin-top:6px;">المس كل بطاقة لإضاءتها</p>
+
+      <div id="pillars-grid" class="pillars-grid"></div>
+      <div id="wish-box" class="wish-box" aria-live="polite">اختر بطاقة لقراءة الدعوة</div>
+
+      <div class="actions-row">
+        <button id="to-finale-btn" class="btn btn-primary" type="button" data-go="4" hidden>المشهد الأخير</button>
+        <button class="btn btn-sm" type="button" data-go="4">تخطي إلى النهاية</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scene 4: Grand Finale 2027 -->
+  <section id="scene-4" class="scene" aria-label="النهاية الكبرى 2027">
+    <div class="scene-inner finale-wrap">
+      <div id="countdown-num" class="countdown-num" aria-live="polite"></div>
+
+      <div id="finale-box" hidden>
+        <div class="shockwave-ring" aria-hidden="true"></div>
+        <div class="eyebrow">أفق جديد • ١ يناير ٢٠٢٧</div>
+        <div class="horizon-line" aria-hidden="true"></div>
+
+        <div class="year-2027" role="img" aria-label="2027">
+          <span class="sweep" aria-hidden="true"></span>
+          <span class="year-digit">2</span>
+          <span class="year-digit">0</span>
+          <span class="year-digit">2</span>
+          <span class="year-digit">7</span>
+        </div>
+
+        <p id="s4-ending" style="font-family:var(--font-display);font-size:1.55rem;margin:16px 0 6px;color:var(--ivory-text);">
+          كل عام وأنت بخير، والله يجعلها سنة خير وتوفيق عليك
+        </p>
+        <p id="s4-to-note" class="muted" style="font-size:0.9rem;">إهداء خاص إلى أغلى إنسان</p>
+
+        <div class="actions-row">
+          <button id="replay-btn" class="btn btn-primary" type="button">من البداية</button>
+          <button id="copy-link-btn" class="btn" type="button">نسخ الرابط</button>
+          <button id="finale-edit-btn" class="btn" type="button">تعديل</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customization Modal (Closed by default) -->
+  <div id="editor" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editor-heading" hidden>
+    <div class="modal-panel">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+        <h2 id="editor-heading" style="font-size:1.55rem;color:var(--gold-hi);">تخصيص الرسالة</h2>
+        <button id="close-editor-btn" class="btn btn-sm" type="button">إغلاق</button>
+      </div>
+
+      <form id="editor-form">
+        <div class="field">
+          <label for="f-title">العنوان</label>
+          <input id="f-title" type="text" maxlength="60" required />
+        </div>
+        <div class="field">
+          <label for="f-to">إلى</label>
+          <input id="f-to" type="text" maxlength="60" required />
+        </div>
+        <div class="field">
+          <label for="f-from">من</label>
+          <input id="f-from" type="text" maxlength="60" required />
+        </div>
+        <div class="field">
+          <label for="f-label">عنوان العدّاد</label>
+          <input id="f-label" type="text" maxlength="50" required />
+        </div>
+        <div class="field">
+          <label for="f-since">تاريخ البداية</label>
+          <input id="f-since" type="date" dir="ltr" required />
+        </div>
+        <div class="field">
+          <label for="f-body">الرسالة (كل فقرة في سطر)</label>
+          <textarea id="f-body" rows="4" maxlength="900" required></textarea>
+        </div>
+        <div class="field">
+          <label for="f-wishes">الدعوات الخمس (كل دعاء في سطر)</label>
+          <textarea id="f-wishes" rows="5" maxlength="500" required></textarea>
+        </div>
+
+        <div class="actions-row">
+          <button type="submit" class="btn btn-primary" style="flex:1;">حفظ ونسخ الرابط</button>
+          <button id="preview-unlock-btn" type="button" class="btn">معاينة (فتح الزر)</button>
+          <button id="cancel-editor-btn" type="button" class="btn" style="flex:1;">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const PILLAR_TITLES = ["الصحة", "التوفيق", "السكينة", "الرزق", "البشائر"];
+      const DEFAULTS = {
+        title: "سنة جديدة، وأنت فيها",
+        to: "إلى أغلى إنسان",
+        from: "من شخص يعزّك",
+        label: "من يوم ميلادك",
+        since: "2009-02-26",
+        body: [
+          "قبل أن تبدأ هذه السنة، أردت أن أقول لك إن وجودك كان أحد أجمل ما مرّ في أيامي.",
+          "شكراً على كل ضحكة، وكل حديث صادق، وكل وقفة لم تتأخر فيها يوماً.",
+          "أسأل الله لك في ٢٠٢٧ عاماً خفيفاً على قلبك، مليئاً بالتوفيق والأخبار التي تسعدك."
+        ],
+        wishes: [
+          "اللهم ألبسه ثوب الصحة والعافية الدائمة.",
+          "اللهم ارزقه التوفيق والسداد في كل خطوة.",
+          "اللهم اشرح صدره واملأ قلبه بالسكينة.",
+          "اللهم افتح له أبواب الرزق الواسع المبارك.",
+          "اللهم بشّره بما يقرّ عينه قريباً."
+        ],
+        ending: "كل عام وأنت بخير، والله يجعلها سنة خير وتوفيق عليك"
+      };
+
+      let state = JSON.parse(JSON.stringify(DEFAULTS));
+      let timers = [];
+      let currentScene = 0;
+      let litCount = 0;
+      let hashCode = "";
+      let previewUnlocked = false;
+      const BIRTH_DAYS_DISPLAY = 6570;
+
+      const $ = (id) => document.getElementById(id);
+      const ar = (n) => Number(n).toLocaleString("ar-EG", { useGrouping: false });
+      const arPad2 = (n) => String(Math.max(0, Math.floor(n))).padStart(2, "0").replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function clearAllTimers() {
+        timers.forEach((id) => clearTimeout(id));
+        timers = [];
+      }
+
+      function later(fn, ms) {
+        const id = setTimeout(fn, ms);
+        timers.push(id);
+        return id;
+      }
+
+      function showToast(msg) {
+        const el = $("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
+      }
+
+      /* Optional Web Audio API sound (off until user toggles) */
+      let audioCtx = null;
+      let soundOn = false;
+
+      function toggleAudio() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        } catch (e) {}
+
+        soundOn = !soundOn;
+        const btn = $("audio-btn");
+        btn.setAttribute("aria-pressed", String(soundOn));
+        btn.classList.toggle("is-on", soundOn);
+        btn.textContent = soundOn ? "إيقاف الصوت" : "تشغيل الصوت";
+        if (soundOn) chime(587.33, 0.7, 0.05);
+      }
+
+      function chime(freq, dur, vol) {
+        if (!soundOn || !audioCtx) return;
+        try {
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(vol || 0.05, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + (dur || 0.8));
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + (dur || 0.8) + 0.05);
+        } catch (e) {}
+      }
+
+      /* Subtle ambient motes + burst particles */
+      const canvas = $("fx-canvas");
+      const ctx = canvas.getContext("2d");
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let motes = [];
+      let particles = [];
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        motes = Array.from({ length: 28 }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.6 + 0.6,
+          vy: -(Math.random() * 0.2 + 0.08),
+          a: Math.random() * 0.35 + 0.1
+        }));
+      }
+
+      function burst(x, y, count) {
+        if (reducedMotion) return;
+        const n = count || 28;
+        for (let i = 0; i < n; i++) {
+          const angle = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.25;
+          const speed = Math.random() * 4 + 1.2;
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.5,
+            life: 1,
+            decay: Math.random() * 0.018 + 0.012,
+            r: Math.random() * 2 + 1,
+            color: i % 3 === 0 ? "#fff0c7" : "#e3be76"
+          });
+        }
+        if (particles.length > 220) particles.splice(0, particles.length - 220);
+      }
+
+      function frame() {
+        ctx.clearRect(0, 0, width, height);
+        for (const m of motes) {
+          m.y += m.vy;
+          if (m.y < -8) { m.y = height + 8; m.x = Math.random() * width; }
+          ctx.fillStyle = "rgba(227,190,118," + m.a.toFixed(2) + ")";
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        const next = [];
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.05;
+          p.life -= p.decay;
+          if (p.life > 0.02) {
+            ctx.globalAlpha = p.life;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+            next.push(p);
+          }
+        }
+        ctx.globalAlpha = 1;
+        particles = next;
+        requestAnimationFrame(frame);
+      }
+
+      /* Content & counter */
+      function renderText() {
+        $("s0-title").textContent = state.title;
+        $("s1-to").textContent = state.to;
+        $("s1-from").textContent = state.from;
+        $("s2-label").textContent = state.label;
+        $("s4-ending").textContent = state.ending || DEFAULTS.ending;
+        $("s4-to-note").textContent = "إهداء خاص إلى " + state.to.replace(/^إلى\s*/, "");
+
+        const bodyEl = $("s1-body");
+        bodyEl.innerHTML = "";
+        state.body.forEach((line, idx) => {
+          const p = document.createElement("p");
+          p.className = "letter-p";
+          p.textContent = line;
+          bodyEl.appendChild(p);
+          if (currentScene === 1) {
+            later(() => p.classList.add("show"), 120 + idx * 220);
+          }
+        });
+      }
+
+      function tickCounter() {
+        $("c-days").textContent = ar(BIRTH_DAYS_DISPLAY);
+
+        const midnight2027 = new Date(2027, 0, 1, 0, 0, 0, 0).getTime();
+        const remainingSec = Math.max(0, Math.floor((midnight2027 - Date.now()) / 1000));
+
+        const hours = Math.floor(remainingSec / 3600);
+        const mins = Math.floor((remainingSec % 3600) / 60);
+        const secs = remainingSec % 60;
+
+        $("c-hours").textContent = arPad2(hours);
+        $("c-mins").textContent = arPad2(mins);
+        $("c-secs").textContent = arPad2(secs);
+
+        const unlocked = remainingSec <= 0 || previewUnlocked;
+        const nextBtn = $("pillars-next-btn");
+        const lockNote = $("midnight-lock-note");
+        if (nextBtn) {
+          nextBtn.disabled = !unlocked;
+          nextBtn.setAttribute("aria-disabled", String(!unlocked));
+        }
+        if (lockNote) {
+          if (remainingSec <= 0) {
+            lockNote.textContent = "حان وقت ١٢:٠٠ — يمكنك الدخول الآن";
+          } else if (previewUnlocked) {
+            lockNote.textContent = "وضع المعاينة مفعّل";
+          } else {
+            lockNote.textContent = "يُفتح عند ١٢:٠٠ منتصف الليل";
+          }
+        }
+      }
+
+      function renderPillars() {
+        const grid = $("pillars-grid");
+        grid.innerHTML = "";
+        litCount = 0;
+        const total = Math.min(5, state.wishes.length);
+        $("to-finale-btn").hidden = true;
+        $("wish-box").textContent = "اختر بطاقة لقراءة الدعوة";
+        $("s3-hint").textContent = "المس كل بطاقة لإضاءتها";
+
+        for (let i = 0; i < total; i++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pillar-card";
+          btn.innerHTML =
+            '<span class="pillar-num">0' + (i + 1) + "</span>" +
+            '<span class="pillar-title">' + (PILLAR_TITLES[i] || ("دعاء " + (i + 1))) + "</span>";
+
+          btn.addEventListener("click", () => {
+            $("wish-box").textContent = state.wishes[i] || "";
+            const rect = btn.getBoundingClientRect();
+            burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
+            chime(440 + i * 70, 0.85, 0.05);
+
+            if (!btn.classList.contains("lit")) {
+              btn.classList.add("lit");
+              litCount++;
+              const rem = total - litCount;
+              $("s3-hint").textContent = rem > 0
+                ? "المتبقي لإضاءتها جميعاً: " + ar(rem)
+                : "أضاءت كل الدعوات — جاهز للمشهد الأخير";
+              if (litCount >= total) $("to-finale-btn").hidden = false;
+            }
+          });
+          grid.appendChild(btn);
+        }
+      }
+
+      function revealFinale() {
+        clearAllTimers();
+        $("countdown-num").hidden = true;
+        $("countdown-num").textContent = "";
+        const box = $("finale-box");
+        box.hidden = false;
+        box.classList.remove("finale-ready");
+        void box.offsetWidth;
+        box.classList.add("finale-ready");
+        burst(width / 2, height * 0.36, 48);
+        chime(523.25, 1.1, 0.06);
+      }
+
+      function startFinale() {
+        clearAllTimers();
+        const box = $("finale-box");
+        const cd = $("countdown-num");
+        box.hidden = true;
+        box.classList.remove("finale-ready");
+        if (reducedMotion) return revealFinale();
+
+        cd.hidden = false;
+        ["٣", "٢", "١"].forEach((num, idx) => {
+          later(() => {
+            cd.textContent = num;
+            chime(360 + idx * 70, 0.45, 0.045);
+          }, idx * 720);
+        });
+        later(revealFinale, 2350);
+        later(() => { if (currentScene === 4 && box.hidden) revealFinale(); }, 2900);
+      }
+
+      function goToScene(n) {
+        if (n === 3) {
+          const midnight2027 = new Date(2027, 0, 1, 0, 0, 0, 0).getTime();
+          if (Date.now() < midnight2027 && !previewUnlocked) {
+            showToast("يُفتح عند ١٢:٠٠ منتصف الليل");
+            return;
+          }
+        }
+        currentScene = Math.max(0, Math.min(4, n));
+        document.querySelectorAll(".scene").forEach((s, i) => s.classList.toggle("active", i === currentScene));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (currentScene === 1) {
+          document.querySelectorAll(".letter-p").forEach((p, i) => later(() => p.classList.add("show"), 120 + i * 220));
+        } else if (currentScene === 4) {
+          startFinale();
+        } else {
+          clearAllTimers();
+        }
+      }
+
+      /* URL #p- base32 encoding */
+      const ABC = "abcdefghijklmnopqrstuvwxyz234567";
+      function b32(bytes) {
+        let bits = 0, val = 0, out = "";
+        for (const c of bytes) {
+          val = (val << 8) | c;
+          bits += 8;
+          while (bits >= 5) { out += ABC[(val >>> (bits - 5)) & 31]; bits -= 5; }
+          val &= (1 << bits) - 1;
+        }
+        return bits ? out + ABC[(val << (5 - bits)) & 31] : out;
+      }
+
+      function un32(str) {
+        let bits = 0, val = 0;
+        const out = [];
+        for (const c of str) {
+          const i = ABC.indexOf(c);
+          if (i < 0) return null;
+          val = (val << 5) | i;
+          bits += 5;
+          if (bits >= 8) { out.push((val >>> (bits - 8)) & 255); bits -= 8; }
+          val &= (1 << bits) - 1;
+        }
+        return new Uint8Array(out);
+      }
+
+      function encodeHash() {
+        const bytes = new TextEncoder().encode(JSON.stringify([
+          state.title, state.to, state.from, state.label, state.since, state.body, state.wishes
+        ]));
+        hashCode = "p-" + b32(bytes);
+        return hashCode;
+      }
+
+      function loadHash() {
+        const h = (location.hash || "").slice(1);
+        if (!/^p-[a-z2-7]+$/.test(h)) return;
+        const bytes = un32(h.slice(2));
+        if (!bytes) return;
+        try {
+          const v = JSON.parse(new TextDecoder().decode(bytes));
+          if (Array.isArray(v) && v.length === 7) {
+            state.title = String(v[0] || DEFAULTS.title);
+            state.to = String(v[1] || DEFAULTS.to);
+            state.from = String(v[2] || DEFAULTS.from);
+            state.label = String(v[3] || DEFAULTS.label);
+            state.since = /^\d{4}-\d{2}-\d{2}$/.test(v[4]) ? v[4] : DEFAULTS.since;
+            state.body = Array.isArray(v[5]) && v[5].length ? v[5].map(String) : DEFAULTS.body;
+            state.wishes = Array.isArray(v[6]) && v[6].length ? v[6].map(String) : DEFAULTS.wishes;
+            hashCode = h;
+          }
+        } catch (e) {}
+      }
+
+      function copyLink() {
+        const code = hashCode || encodeHash();
+        const url = location.href.split("#")[0] + "#" + code;
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = url;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("تم نسخ رابط الرسالة");
+        } catch (e) {
+          showToast("تعذر النسخ التلقائي");
+        }
+      }
+
+      function openEditor() {
+        $("f-title").value = state.title;
+        $("f-to").value = state.to;
+        $("f-from").value = state.from;
+        $("f-label").value = state.label;
+        $("f-since").value = state.since;
+        $("f-body").value = state.body.join("\n");
+        $("f-wishes").value = state.wishes.join("\n");
+        $("editor").hidden = false;
+      }
+
+      function closeEditor() {
+        $("editor").hidden = true;
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !$("editor").hidden) closeEditor();
+      });
+
+      document.addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        if (btn.id === "audio-btn") toggleAudio();
+        else if (btn.id === "start-btn") goToScene(1);
+        else if (btn.hasAttribute("data-go")) goToScene(Number(btn.getAttribute("data-go")));
+        else if (btn.id === "open-editor-btn" || btn.id === "hero-edit-btn" || btn.id === "finale-edit-btn") openEditor();
+        else if (btn.id === "close-editor-btn" || btn.id === "cancel-editor-btn") closeEditor();
+        else if (btn.id === "preview-unlock-btn") {
+          previewUnlocked = true;
+          tickCounter();
+          closeEditor();
+          showToast("تم تفعيل معاينة فتح الزر");
+        }
+        else if (btn.id === "copy-link-btn") copyLink();
+        else if (btn.id === "replay-btn") {
+          renderPillars();
+          goToScene(0);
+          showToast("تمت إعادة التجربة");
+        }
+      });
+
+      $("editor-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const body = $("f-body").value.split("\n").map((s) => s.trim()).filter(Boolean);
+        const wishes = $("f-wishes").value.split("\n").map((s) => s.trim()).filter(Boolean).slice(0, 5);
+        if (!body.length || !wishes.length) {
+          showToast("أدخل الرسالة ودعاءً واحداً على الأقل");
+          return;
+        }
+        state.title = $("f-title").value.trim() || DEFAULTS.title;
+        state.to = $("f-to").value.trim() || DEFAULTS.to;
+        state.from = $("f-from").value.trim() || DEFAULTS.from;
+        state.label = $("f-label").value.trim() || DEFAULTS.label;
+        state.since = $("f-since").value || DEFAULTS.since;
+        state.body = body;
+        state.wishes = wishes;
+        encodeHash();
+        try { history.replaceState(null, "", "#" + hashCode); } catch (err) {}
+        renderText();
+        renderPillars();
+        tickCounter();
+        closeEditor();
+        copyLink();
+      });
+
+      closeEditor();
+      loadHash();
+      renderText();
+      renderPillars();
+      tickCounter();
+      setInterval(tickCounter, 1000);
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+      if (!reducedMotion) requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>
